@@ -1,0 +1,87 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Blog Verse — stories, ideas, technology and knowledge." />
+  <title>Blog Verse | Discover Ideas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Blog Verse home"><span class="brand-mark">✦</span> Blog Verse</a>
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#articles">Features</a>
+        <a href="#articles">Categories</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px">
+        <a class="trial-btn" href="#articles">Explore articles</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="eyebrow"><span>Blog &amp; stories</span></div>
+        <h1>Discover ideas.<br>Explore new perspectives.</h1>
+        <p class="hero-copy">A space for thoughtful stories, fresh perspectives, technology, creativity and knowledge. Find something inspiring to read today.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#articles">Explore articles</a>
+          <a class="secondary-btn" href="#about">About Blog Verse</a>
+        </div>
+      </section>
+
+      <section class="articles" id="articles">
+        <div class="section-heading">
+          <div class="eyebrow"><span>Blog</span></div>
+          <h2>Articles for you</h2>
+          <p>Ideas and stories selected to keep your curiosity moving.</p>
+        </div>
+        <div class="article-grid">
+          <article class="article-card">
+            <span class="category">World</span>
+            <h3>Stories from around the world</h3>
+            <p>Explore interesting events, people and perspectives from different corners of the world.</p>
+            <div class="article-meta"><span>December 14, 2026</span><a class="read-link" href="#article-one">Read article ↗</a></div>
+          </article>
+          <article class="article-card">
+            <span class="category">Technology</span>
+            <h3>Exploring the world of technology</h3>
+            <p>Discover new developments and the ideas shaping how we learn, work and communicate.</p>
+            <div class="article-meta"><span>December 13, 2026</span><a class="read-link" href="#article-two">Read article ↗</a></div>
+          </article>
+          <article class="article-card">
+            <span class="category">Learning</span>
+            <h3>The importance of lifelong learning</h3>
+            <p>Every new skill and experience creates an opportunity to grow. Keep exploring and stay curious.</p>
+            <div class="article-meta"><span>December 12, 2026</span><a class="read-link" href="#article-three">Read article ↗</a></div>
+          </article>
+        </div>
+        <div class="more-articles"><a href="#articles">Discover all articles&nbsp; →</a></div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <span id="about">© 2026 Blog Verse. Share your stories and ideas.</span>
+      <span><a href="#home">Back to top ↑</a></span>
+    </footer>
+  </div>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  </script>
+</body>
+</html>
