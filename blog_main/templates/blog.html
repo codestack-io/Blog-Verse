@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,355 +8,369 @@
   <title>Blog Verse | Discover Ideas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-:root {
-  --ink: #f7f9ff;
-  --muted: #a6b1c8;
-  --navy: #03091b;
-  --blue: #4aaeff;
-  --violet: #7c6cff;
-  --panel: #0a142c;
-  --font-display: "Sora", system-ui, sans-serif;
-  --font-body: "Manrope", system-ui, sans-serif;
-  --ease: cubic-bezier(.22, 1, .36, 1);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  padding: 0;
-  color: var(--ink);
-  background: var(--navy);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-
-.site-shell {
-  --mx: 0; --my: 0;
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  min-height: 100vh;
-  margin: 0;
-  overflow: hidden;
-  border-radius: 0;
-  background: var(--navy);
-}
-.site-shell::before {
-  content: "";
-  position: absolute; z-index: -1; inset: 0 0 auto; height: 760px;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 75% 33% at 50% 48%, rgba(239,249,255,.98) 0%, rgba(180,225,255,.92) 23%, rgba(56,151,231,.42) 44%, transparent 72%),
-    radial-gradient(ellipse 72% 35% at 50% 48%, rgba(2,10,31,0) 0%, rgba(2,10,31,0) 48%, #03091b 76%);
-  filter: blur(2px);
-  animation: glowBreath 8s ease-in-out infinite;
-}
-.site-shell::after {
-  content: "";
-  position: absolute; z-index: -1; top: 260px; left: -12%; width: 124%; height: 360px;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,.28), rgba(100,190,255,.13) 34%, transparent 70%);
-  filter: blur(35px);
-  animation: glowDrift 14s ease-in-out infinite alternate;
-}
-
-/* ---------- Animated background ---------- */
-.bg-fx { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.bg-fx > span { position: absolute; display: block; }
-
-.orb { border-radius: 50%; filter: blur(70px); opacity: .55; will-change: transform; }
-.orb-1 { width: 380px; height: 380px; top: 8%; left: -6%;
-  background: radial-gradient(circle, #3b8dff, transparent 70%);
-  animation: orbA 18s ease-in-out infinite alternate;
-  translate: calc(var(--mx) * 40px) calc(var(--my) * 40px); }
-.orb-2 { width: 440px; height: 440px; top: 30%; right: -10%;
-  background: radial-gradient(circle, var(--violet), transparent 70%);
-  animation: orbB 22s ease-in-out infinite alternate;
-  translate: calc(var(--mx) * -55px) calc(var(--my) * -35px); }
-.orb-3 { width: 320px; height: 320px; bottom: 6%; left: 30%;
-  background: radial-gradient(circle, #19d3da, transparent 70%); opacity: .3;
-  animation: orbC 26s ease-in-out infinite alternate;
-  translate: calc(var(--mx) * 30px) calc(var(--my) * -50px); }
-
-.stars { inset: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
-    radial-gradient(1px 1px at 28% 62%, #cfe6ff, transparent),
-    radial-gradient(1.5px 1.5px at 44% 30%, #fff, transparent),
-    radial-gradient(1px 1px at 63% 78%, #cfe6ff, transparent),
-    radial-gradient(1.5px 1.5px at 78% 22%, #fff, transparent),
-    radial-gradient(1px 1px at 90% 55%, #cfe6ff, transparent),
-    radial-gradient(1px 1px at 8% 85%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 55% 92%, #fff, transparent);
-  animation: twinkle 5s ease-in-out infinite alternate; }
-
-.grid-lines { inset: 0; opacity: .08;
-  background-image: linear-gradient(rgba(150,200,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(150,200,255,1) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000, transparent 75%);
-          mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000, transparent 75%);
-  animation: gridMove 24s linear infinite; }
-
-.ring { border-radius: 50%; border: 1px solid rgba(150,205,255,.28); }
-.ring-1 { width: 220px; height: 220px; top: 14%; right: 9%; animation: spin 40s linear infinite, bob 9s ease-in-out infinite; }
-.ring-2 { width: 120px; height: 120px; bottom: 30%; left: 6%; border-style: dashed; animation: spin 28s linear infinite reverse, bob 7s ease-in-out infinite; }
-
-.shape { border: 1px solid rgba(160,215,255,.35); background: linear-gradient(135deg, rgba(120,190,255,.16), rgba(124,108,255,.06)); backdrop-filter: blur(3px); }
-.shape-1 { width: 54px; height: 54px; top: 24%; left: 11%; border-radius: 14px; animation: float1 9s ease-in-out infinite; }
-.shape-2 { width: 36px; height: 36px; top: 46%; right: 14%; border-radius: 50%; animation: float2 11s ease-in-out infinite; }
-.shape-3 { width: 44px; height: 44px; top: 62%; left: 20%; border-radius: 10px; transform: rotate(45deg); animation: float3 13s ease-in-out infinite; }
-
-/* ---------- Header ---------- */
-.topbar {
-  width: 100%; max-width: 1440px; padding: 0 clamp(20px, 5vw, 72px); min-height: 88px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: space-between; gap: 28px;
-  position: relative; z-index: 2;
-  animation: dropIn .8s var(--ease) both;
-}
-.header-actions { display: flex; align-items: center; gap: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: -.3px; white-space: nowrap; }
-.brand-mark {
-  display: grid; place-items: center; width: 27px; height: 27px;
-  border: 2px solid #e9f5ff; border-radius: 50%; font-size: 13px; line-height: 1;
-  box-shadow: 0 0 18px rgba(139,207,255,.4);
-  animation: pulseGlow 3.2s ease-in-out infinite;
-}
-.brand:hover .brand-mark { animation: spinOnce .9s var(--ease); }
-.nav-links { display: flex; align-items: center; gap: clamp(18px, 3.4vw, 42px); color: #b7c1d5; font-size: 13px; font-weight: 500; }
-.nav-links a { position: relative; transition: color .2s ease; }
-.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: #bfe3ff; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
-.nav-links a:hover { color: #fff; }
-.nav-links a:hover::after { transform: scaleX(1); }
-
-.trial-btn, .primary-btn { position: relative; overflow: hidden; }
-.trial-btn::after, .primary-btn::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(74,174,255,.35) 50%, transparent 70%);
-  transform: translateX(-120%);
-  animation: shimmer 4.5s ease-in-out infinite;
-}
-.trial-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 108px; padding: 11px 19px; border-radius: 30px;
-  color: #071023; background: #f8fbff; font-size: 12px; font-weight: 700;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-.trial-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(208,235,255,.22); }
-.menu-toggle { display: none; border: 1px solid rgba(255,255,255,.2); color: white; background: transparent; border-radius: 10px; padding: 8px 11px; }
-
-/* ---------- Hero ---------- */
-.hero {
-  min-height: 640px; padding: 96px 24px 90px; text-align: center;
-  display: flex; flex-direction: column; align-items: center; position: relative;
-}
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 13px;
-  color: #c4cfe1; font-size: 11px; font-weight: 500; letter-spacing: .2px; margin-bottom: 24px;
-}
-.hero .eyebrow { animation: riseIn .8s var(--ease) .15s both; }
-.eyebrow::before, .eyebrow::after { content: ""; width: 55px; height: 1px; background: linear-gradient(90deg, transparent, #9db8d7); }
-.eyebrow::after { transform: rotate(180deg); }
-.eyebrow span { border: 1px solid rgba(194,216,244,.22); border-radius: 30px; padding: 8px 17px; background: rgba(9,18,42,.4); }
-
-h1 {
-  max-width: 1100px; margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(36px, 6vw, 78px); line-height: 1.1; font-weight: 600; letter-spacing: -2.6px;
-}
-h1 .line { display: inline-block; animation: riseIn .9s var(--ease) both; }
-h1 .line:nth-of-type(1) { animation-delay: .3s; }
-h1 .line:nth-of-type(2) {
-  animation-delay: .5s;
-  background: linear-gradient(100deg, #fff 20%, #9fd6ff 45%, #b9b0ff 60%, #fff 80%);
-  background-size: 220% auto;
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  animation: riseIn .9s var(--ease) .5s both, textFlow 7s linear 1.4s infinite;
-}
-.hero-copy { max-width: 640px; margin: 22px auto 0; color: #c2cde0; font-size: 15px; line-height: 1.85; animation: riseIn .9s var(--ease) .7s both; }
-.hero-actions { display: flex; gap: 12px; margin-top: 30px; animation: riseIn .9s var(--ease) .9s both; }
-.primary-btn, .secondary-btn { padding: 12px 22px; border-radius: 28px; font-size: 12px; font-weight: 700; transition: transform .25s var(--ease), box-shadow .25s ease, background .25s ease; }
-.primary-btn { color: #061027; background: #f8fbff; }
-.secondary-btn { color: #e8f3ff; border: 1px solid rgba(221,238,255,.28); background: rgba(4,12,31,.25); }
-.primary-btn:hover, .secondary-btn:hover { transform: translateY(-3px); }
-.primary-btn:hover { box-shadow: 0 10px 30px rgba(120,200,255,.3); }
-.secondary-btn:hover { background: rgba(74,174,255,.12); }
-
-/* ---------- Articles ---------- */
-.articles { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px) 96px; }
-.section-heading { text-align: center; margin: 0 auto 38px; }
-.section-heading .eyebrow { margin-bottom: 18px; }
-.section-heading h2 { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 4vw, 38px); font-weight: 600; letter-spacing: -1.4px; }
-.section-heading p { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
-.article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.article-card {
-  min-height: 260px; padding: 25px; display: flex; flex-direction: column;
-  border: 1px solid rgba(180,207,244,.13); border-radius: 17px;
-  background: linear-gradient(145deg, rgba(19,35,67,.88), rgba(7,15,35,.9));
-  transition: transform .35s var(--ease), border-color .25s ease, box-shadow .35s ease;
-  animation: cardFloat 7s ease-in-out infinite;
-}
-.article-card:nth-child(2) { animation-delay: -2.3s; }
-.article-card:nth-child(3) { animation-delay: -4.6s; }
-.article-card:hover { animation-play-state: paused; transform: translateY(-8px); border-color: rgba(117,190,255,.55); box-shadow: 0 18px 50px rgba(40,120,220,.22); }
-.category { color: #83c9ff; font-size: 11px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
-.article-card h3 { margin: 18px 0 10px; font-family: var(--font-display); font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -.5px; }
-.article-card p { color: #aab8cf; font-size: 13px; line-height: 1.8; margin: 0 0 22px; }
-.article-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; color: #7f91ad; font-size: 11px; }
-.read-link { color: #dceeff; font-weight: 700; transition: letter-spacing .25s ease, color .25s ease; }
-.article-card:hover .read-link { color: var(--blue); letter-spacing: .3px; }
-.more-articles { display: flex; justify-content: center; margin-top: 34px; }
-.more-articles a { border: 1px solid rgba(221,238,255,.25); padding: 11px 20px; border-radius: 25px; color: #dceaff; font-size: 12px; font-weight: 600; transition: background .25s ease, transform .25s var(--ease); }
-.more-articles a:hover { background: rgba(74,174,255,.12); transform: translateY(-2px); }
-footer { border-top: 1px solid rgba(180,207,244,.1); padding: 25px clamp(20px, 5vw, 72px); display: flex; justify-content: space-between; gap: 20px; color: #7f91ad; font-size: 11px; }
-footer a { color: #c6d7ed; }
-
-/* ---------- Keyframes ---------- */
-@keyframes riseIn { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes dropIn { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
-@keyframes glowBreath { 0%,100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
-@keyframes glowDrift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
-@keyframes orbA { to { transform: translate(120px, 90px) scale(1.15); } }
-@keyframes orbB { to { transform: translate(-130px, 70px) scale(.9); } }
-@keyframes orbC { to { transform: translate(100px, -80px) scale(1.2); } }
-@keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
-@keyframes gridMove { to { background-position: 56px 56px; } }
-@keyframes spin { to { rotate: 360deg; } }
-@keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -22px; } }
-@keyframes float1 { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(24px,-34px) rotate(25deg); } }
-@keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-30px,28px); } }
-@keyframes float3 { 0%,100% { transform: translate(0,0) rotate(45deg); } 50% { transform: translate(26px,-24px) rotate(135deg); } }
-@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 14px rgba(139,207,255,.35); } 50% { box-shadow: 0 0 28px rgba(139,207,255,.75); } }
-@keyframes spinOnce { to { transform: rotate(360deg); } }
-@keyframes shimmer { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-@keyframes textFlow { to { background-position: -220% center; } }
-@keyframes cardFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-
-/* ---------- Responsive ---------- */
-@media (max-width: 760px) {
-  .topbar { min-height: 74px; }
-  .menu-toggle { display: inline-flex; }
-  .nav-links { display: none; position: absolute; top: 64px; left: 20px; right: 20px; padding: 18px; flex-direction: column; align-items: flex-start; gap: 18px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: #08132b; }
-  .nav-links.open { display: flex; }
-  .trial-btn { min-width: auto; padding: 10px 14px; }
-  .hero { min-height: 510px; padding-top: 85px; }
-  h1 { letter-spacing: -1.6px; }
-  .hero-copy { font-size: 13px; }
-  .article-grid { grid-template-columns: 1fr; }
-  .article-card { min-height: 220px; }
-  .ring-1, .shape-3 { display: none; }
-  footer { flex-direction: column; text-align: center; }
-}
-@media (min-width: 761px) and (max-width: 980px) { .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* Respect users who prefer less motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  h1 .line:nth-of-type(2) { -webkit-text-fill-color: #cfe9ff; }
-}
-
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}">
 </head>
 <body>
-  <div class="site-shell" id="shell">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink" x="-3%" y="-6%" width="106%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -0.25" result="grain"/><feComposite in="rough" in2="grain" operator="in"/></filter></svg>
+  <div class="progress" id="progress"></div>
+  <div class="blob" id="blob" aria-hidden="true"></div>
 
-    <!-- Animated background (decorative) -->
-    <div class="bg-fx" aria-hidden="true">
-      <span class="orb orb-1"></span>
-      <span class="orb orb-2"></span>
-      <span class="orb orb-3"></span>
-      <span class="stars"></span>
-      <span class="grid-lines"></span>
-      <span class="ring ring-1"></span>
-      <span class="ring ring-2"></span>
-      <span class="shape shape-1"></span>
-      <span class="shape shape-2"></span>
-      <span class="shape shape-3"></span>
-    </div>
-
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="Blog Verse home"><span class="brand-mark">✦</span> Blog Verse</a>
-      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#articles">Features</a>
-        <a href="#articles">Categories</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="header-actions">
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Blog Verse home"><i>✦</i>Blog Verse</a>
+    <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#featured">Featured</a>
+      <a href="#recent">Recent</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
       <a class="login-btn" href="/login/">Login</a>
       <a class="trial-btn" href="/register/">Register</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-     </div>
-    </header>
+    </div>
+  </header>
 
-    <main id="home">
-      <section class="hero">
-        <div class="eyebrow"><span>Blog &amp; stories</span></div>
-        <h1><span class="line">Discover ideas.</span><br><span class="line">Explore new perspectives.</span></h1>
-        <p class="hero-copy">A space for thoughtful stories, fresh perspectives, technology, creativity and knowledge. Find something inspiring to read today.</p>
+  <main id="home">
+    <section class="hero">
+      <h1 aria-label="Read. Think. Wonder.">
+        <span class="w"><span>Read.</span></span>
+        <span class="w"><span>Think.</span></span>
+        <span class="w"><span>Wonder<b class="dot">.</b></span></span>
+      </h1>
+      <div class="hero-side">
+        <p class="hero-copy">Blog Verse is a home for thoughtful stories, fresh perspectives, technology and creativity. Find something to read today.</p>
         <div class="hero-actions">
-          <a class="primary-btn" href="#articles">Explore articles</a>
-          <a class="secondary-btn" href="#about">About Blog Verse</a>
+          <a class="primary-btn" href="#featured">Explore articles ↗</a>
+          <a class="secondary-btn" href="#about">About us</a>
         </div>
-      </section>
+        <div class="collage" aria-hidden="true">
+          <div class="badge">WRITE · READ · SHARE ·</div>
+          <div class="sticker">Stories<br>make us<br>curious!</div>
+          <div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4">✺</div>
+        </div>
+      </div>
+    </section>
 
-      <section class="articles" id="articles">
-        <div class="section-heading">
-          <div class="eyebrow"><span>Blog</span></div>
-          <h2>Articles for you</h2>
-          <p>Ideas and stories selected to keep your curiosity moving.</p>
+    <div class="marquee" aria-hidden="true">
+      <div>
+        {% for cat in categories %}<span>{{ cat.category_name }}</span><b>✦</b>{% endfor %}
+        {% for cat in categories %}<span>{{ cat.category_name }}</span><b>✦</b>{% endfor %}
+        <span>Stories</span><b>✦</b><span>Ideas</span><b>✦</b><span>Technology</span><b>✦</b><span>Creativity</span><b>✦</b>
+        <span>Stories</span><b>✦</b><span>Ideas</span><b>✦</b><span>Technology</span><b>✦</b><span>Creativity</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- PANEL 0: Categories (gets pinned) -->
+    <div class="panel panel-categories">
+    <section class="articles" id="categories">
+      <div class="section-heading rv">
+        <h2>Browse<br>categories</h2>
+        <p>{{ categories|length }} topics to explore. Hover over an icon to see how many stories are inside.</p>
+      </div>
+
+      {% if categories %}
+      <div class="dock" role="list">
+        {% for cat in categories %}
+        <a class="dock-item" role="listitem" href="#" data-name="{{ cat.category_name|lower }}"
+           aria-label="{{ cat.category_name }}, {{ cat.published_count }} article{{ cat.published_count|pluralize }}">
+          <span class="dock-tip">
+            <strong>{{ cat.category_name }}</strong>
+            <em>{{ cat.published_count }} article{{ cat.published_count|pluralize }}</em>
+            {% if cat.latest_title %}<small>Latest: {{ cat.latest_title|truncatechars:42 }}</small>{% endif %}
+            <i>Explore ↗</i>
+          </span>
+          <span class="dock-icon">
+            {% if cat.image %}
+            <img src="{{ cat.image.url }}" alt="" loading="lazy">
+            {% else %}
+            <b>{{ cat.category_name|slice:":1"|upper }}</b>
+            {% endif %}
+          </span>
+          <span class="dock-count" aria-hidden="true">{{ cat.published_count }}</span>
+          <span class="dock-name">{{ cat.category_name }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p>No categories available yet.</p>
+      {% endif %}
+    </section>
+    </div>
+
+    <!-- PANEL 1: Featured (gets pinned) -->
+    <div class="panel panel-featured">
+      <section class="articles" id="featured">
+        <div class="section-heading rv">
+          <h2>Featured<br>reads</h2>
+          <p>Hand-picked stories. React with how they made you feel.</p>
         </div>
         <div class="article-grid">
-          <article class="article-card">
-            <span class="category">World</span>
-            <h3>Stories from around the world</h3>
-            <p>Explore interesting events, people and perspectives from different corners of the world.</p>
-            <div class="article-meta"><span>December 14, 2026</span><a class="read-link" href="#article-one">Read article ↗</a></div>
-          </article>
-          <article class="article-card">
-            <span class="category">Technology</span>
-            <h3>Exploring the world of technology</h3>
-            <p>Discover new developments and the ideas shaping how we learn, work and communicate.</p>
-            <div class="article-meta"><span>December 13, 2026</span><a class="read-link" href="#article-two">Read article ↗</a></div>
-          </article>
-          <article class="article-card">
-            <span class="category">Learning</span>
-            <h3>The importance of lifelong learning</h3>
-            <p>Every new skill and experience creates an opportunity to grow. Keep exploring and stay curious.</p>
-            <div class="article-meta"><span>December 12, 2026</span><a class="read-link" href="#article-three">Read article ↗</a></div>
-          </article>
-        </div>
-        <div class="more-articles"><a href="#articles">Discover all articles&nbsp; →</a></div>
-      </section>
-    </main>
+          {% for post in featured_blogs %}
+          <article class="article-card tilt rv">
+            <span class="category">{{ post.category.category_name }}</span>
+            {% if post.featured_image %}
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="featured-image" loading="lazy">
+            {% endif %}
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.short_description }}</p>
+            <small>{{ post.created_at|timesince }} ago · {{ post.author }}</small>
 
-    <footer id="contact">
-      <span id="about">© 2026 Blog Verse. Share your stories and ideas.</span>
-      <span><a href="#home">Back to top ↑</a></span>
-    </footer>
-  </div>
+            <div class="article-meta">
+              <span></span>
+              <a href="#" class="read-link">Read article ↗</a>
+            </div>
+          </article>
+          {% empty %}
+          <p>No featured articles available yet.</p>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <!-- PANEL 2: Recent (slides over Featured) -->
+    <div class="panel panel-recent">
+      <section class="articles" id="recent">
+        <div class="section-heading rv">
+          <h2>Recent<br>articles</h2>
+          <p>Fresh off the press. The latest stories published on Blog Verse.</p>
+        </div>
+        <div class="article-grid">
+          {% for post in recent_blogs %}
+          <article class="article-card tilt rv">
+            <span class="category">{{ post.category.category_name }}</span>
+            {% if post.featured_image %}
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="featured-image" loading="lazy">
+            {% endif %}
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.short_description }}</p>
+            <small>{{ post.created_at|timesince }} ago · {{ post.author }}</small>
+
+            <div class="article-meta">
+              <span></span>
+              <a href="#" class="read-link">Read article ↗</a>
+            </div>
+          </article>
+          {% empty %}
+          <p>No recent articles available yet.</p>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <div class="sun" aria-hidden="true"></div>
+    <span class="cloud c-a" aria-hidden="true"></span><span class="cloud c-b" aria-hidden="true"></span>
+    <p class="foot-big" id="about"><span>Share.</span> <span>Create.</span> <span>Inspire.</span></p>
+    <div class="beach">
+      <div class="scene" aria-hidden="true">
+        <div class="wave w2"></div><svg class="boat" viewBox="0 0 100 80"><path d="M49 6V54H16Q30 30 49 6Z" fill="#fff"/><path d="M53 20Q70 36 84 54H53Z" fill="#ffd93d"/><path d="M50 2V58" stroke="#6b4420" stroke-width="2.5"/><path d="M50 2L64 7L50 12Z" fill="#ff6b4a"/><path d="M8 58H92Q88 66 80 70H20Q12 66 8 58Z" fill="#101010"/><path d="M14 62H86" stroke="#fff" stroke-width="1.5" opacity=".5"/><path d="M4 72Q20 76 36 72T68 72T96 72" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></svg><div class="wave w1"></div><div class="sea-fill"></div>
+        <div class="sand"></div>
+        <svg class="palm" viewBox="0 0 200 310"><defs><path id="f" d="M80 110Q135 52 196 108Q140 86 80 110Z"/></defs><path d="M72 310Q100 210 80 112" stroke="#8a5a2b" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M76 250h18M80 205h17M82 160h15" stroke="#6b4420" stroke-width="3"/><g class="fronds"><use href="#f" fill="#2a9d9f" transform="rotate(-38 80 110)"/><use href="#f" fill="#1f7a63" transform="rotate(12 80 110)"/><use href="#f" fill="#2a9d9f" transform="rotate(62 80 110)"/><use href="#f" fill="#1f7a63" transform="translate(160 0) scale(-1 1) rotate(-30 80 110)"/><use href="#f" fill="#2a9d9f" transform="translate(160 0) scale(-1 1) rotate(25 80 110)"/><circle cx="72" cy="120" r="8" fill="#6b4420"/><circle cx="88" cy="122" r="8" fill="#8a5a2b"/></g></svg><svg class="umbrella" viewBox="0 0 140 150"><path d="M72 40L62 148" stroke="#8a5a2b" stroke-width="5"/><path d="M8 62Q70-14 132 62Z" fill="#ff6b4a"/><path d="M70 12Q44 30 40 62H70Z" fill="#fff"/><path d="M70 12Q96 30 100 62H70Z" fill="#fff" opacity=".0"/><path d="M70 12Q100 30 104 62H70Z" fill="#ffd93d"/></svg><svg class="crab" viewBox="0 0 60 40"><g stroke="#ff6b4a" stroke-width="3" stroke-linecap="round"><path d="M14 28l-8 8M22 31l-5 8M38 31l5 8M46 28l8 8"/></g><ellipse cx="30" cy="24" rx="17" ry="11" fill="#ff6b4a"/><circle cx="24" cy="12" r="4" fill="#fff"/><circle cx="36" cy="12" r="4" fill="#fff"/><circle cx="24" cy="12" r="1.8" fill="#101010"/><circle cx="36" cy="12" r="1.8" fill="#101010"/><circle cx="9" cy="14" r="6" fill="#ff6b4a"/><circle cx="51" cy="14" r="6" fill="#ff6b4a"/></svg>
+      </div>
+      <div class="foot-row">
+        <span>© 2026 Blog Verse. Share your stories and ideas.</span>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  <a href="#home" class="to-top" id="toTop" aria-label="Back to top">↑</a>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // mobile menu
+    const nav = $('#mainNav'), tog = $('#menuToggle');
+    tog.onclick = () => tog.setAttribute('aria-expanded', nav.classList.toggle('open'));
+    $$('a', nav).forEach(a => a.onclick = () => nav.classList.remove('open'));
+
+    // reading progress + back-to-top
+    addEventListener('scroll', () => {
+      const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+      $('#progress').style.width = (p * 100) + '%';
+      $('#toTop').classList.toggle('show', h.scrollTop > 600);
+    }, { passive: true });
+
+    // scroll reveal
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.style.transitionDelay = (($$('.rv').indexOf(e.target) % 3) * 90) + 'ms'; e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .15 });
+    $$('.rv').forEach(el => io.observe(el));
+
+    // cursor blob grows over links/cards
+    const blob = $('#blob');
+    addEventListener('pointermove', e => { blob.style.left = e.clientX + 'px'; blob.style.top = e.clientY + 'px'; });
+    $$('a, button, .article-card').forEach(el => {
+      el.addEventListener('pointerenter', () => blob.classList.add('big'));
+      el.addEventListener('pointerleave', () => blob.classList.remove('big'));
     });
 
-    // Gentle mouse parallax for the background (skipped if user prefers reduced motion)
-    const shell = document.getElementById('shell');
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      shell.addEventListener('pointermove', (e) => {
-        const r = shell.getBoundingClientRect();
-        shell.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-        shell.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    // 3D card tilt
+    if (!reduce) $$('.tilt').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-6px)`;
       });
+      c.addEventListener('pointerleave', () => c.style.transform = '');
+    });
+
+    // emoji reactions with burst
+    $$('.react').forEach(b => b.onclick = e => {
+      const n = $('span', b), on = b.classList.toggle('on');
+      n.textContent = +n.textContent + (on ? 1 : -1);
+      if (on && !reduce) for (let i = 0; i < 6; i++) {
+        const p = document.createElement('span'); p.className = 'pop'; p.textContent = b.dataset.e;
+        p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px'; p.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+        p.style.animationDelay = (i * 60) + 'ms'; document.body.appendChild(p); setTimeout(() => p.remove(), 1200);
+      }
+    });
+
+
+    // hand-printed letters: tiny random tilt and shift per letter
+    function ink(el) {
+      el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+      const walk = n => [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          [...c.textContent].forEach(ch => {
+            if (/\s/.test(ch)) { f.append(ch); return; }
+            const s = document.createElement('span');
+            s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch;
+            s.style.setProperty('--r', (Math.random() * 3 - 1.5).toFixed(2) + 'deg');
+            s.style.setProperty('--dy', (Math.random() * 3 - 1.5).toFixed(1) + 'px');
+            f.append(s);
+          });
+          c.replaceWith(f);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+      });
+      walk(el);
+    }
+    $$('h1, .section-heading h2, .foot-big').forEach(ink);
+
+    // footer words fall like objects each time they scroll into view
+    const foot = $('#contact');
+    if (!reduce) {
+      foot.classList.add('fall-ready');
+      new IntersectionObserver(([e]) => foot.classList.toggle('in-view', e.isIntersecting), { threshold: .5 }).observe($('.foot-big'));
+    }
+
+    // topic emoji for icons without an uploaded image
+    (() => {
+      const MAP = [
+        [/\b(tech|technology|ai|code|coding|software|gadget|computer)/, '💻'],
+        [/music|song|audio|podcast/, '🎧'],
+        [/travel|tour|trip|adventure/, '✈️'],
+        [/food|cook|recipe|kitchen/, '🍜'],
+        [/health|fitness|wellness|medic|mind/, '🌿'],
+        [/book|read|literat|poem|stor(y|ies)/, '📚'],
+        [/\bart|culture|design|creativ|paint/, '🎨'],
+        [/business|financ|money|econom|career|startup/, '💼'],
+        [/educat|study|learn|school|science|research/, '🎓'],
+        [/sport|game|play|football|cricket/, '⚽'],
+        [/entertain|movie|film|tv|show/, '🎬'],
+        [/news|politic|world|society|people/, '🌍'],
+        [/environment|nature|climate|green/, '🌱']
+      ];
+      $$('.dock-item').forEach(it => {
+        const b = $('.dock-icon b', it);
+        if (!b) return;
+        const hit = MAP.find(([re]) => re.test(it.dataset.name || ''));
+        if (hit) b.textContent = hit[1];
+      });
+    })();
+
+    // macOS dock effect for categories
+    (() => {
+      const dock = $('.dock');
+      if (!dock || reduce || !window.gsap) return;
+      const items = $$('.dock-item', dock), icons = $$('.dock-icon, .dock-count', dock), names = $$('.dock-name', dock);
+      const BASE = 84, MAX = 136, SIGMA = 80;
+      const mq = matchMedia('(hover:hover) and (min-width:761px)');
+      const setW = items.map(i => gsap.quickTo(i, 'width', { duration: .3, ease: 'power3.out' }));
+      const setH = items.map(i => gsap.quickTo(i, 'height', { duration: .3, ease: 'power3.out' }));
+      let centers = [], hovering = false;
+
+      // measure centres while icons are at base size (stable, no jitter)
+      const measure = () => {
+        if (hovering) return;
+        centers = items.map(i => { const r = i.getBoundingClientRect(); return r.left + r.width / 2; });
+      };
+      measure();
+      addEventListener('load', measure);
+      addEventListener('resize', measure);
+
+      dock.addEventListener('pointermove', e => {
+        if (!mq.matches) return;
+        hovering = true;
+        items.forEach((_, i) => {
+          const d = e.clientX - centers[i];
+          const size = BASE + (MAX - BASE) * Math.exp(-(d * d) / (2 * SIGMA * SIGMA));
+          setW[i](size); setH[i](size);
+        });
+      });
+      dock.addEventListener('pointerleave', () => {
+        hovering = false;
+        items.forEach((_, i) => { setW[i](BASE); setH[i](BASE); });
+      });
+
+      // pop-in when the dock scrolls into view
+      gsap.set(icons, { scale: 0, opacity: 0 }); gsap.set(names, { opacity: 0, y: 10 });
+      new IntersectionObserver(([en], o) => {
+        if (!en.isIntersecting) return;
+        gsap.to(icons, { scale: 1, opacity: 1, duration: .7, ease: 'back.out(1.8)', stagger: .03, onComplete: measure });
+        gsap.to(names, { opacity: 1, y: 0, duration: .6, ease: 'power2.out', stagger: .06, delay: .3 });
+        o.disconnect();
+      }, { threshold: .3 }).observe(dock);
+    })();
+
+    // pinned panels with overscroll: each panel stays pinned while the next one slides over it
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const panels = $$('.panel');
+
+        panels.forEach((panel, i) => {
+          const next = panels[i + 1];
+          if (!next) return;                       // the last panel is never pinned
+
+          // tall panels are read fully first (pin when their bottom reaches the screen bottom),
+          // short panels pin as soon as their top reaches the top
+          ScrollTrigger.create({
+            trigger: panel,
+            start: () => panel.offsetHeight > innerHeight ? 'bottom bottom' : 'top top',
+            end: () => '+=' + innerHeight,
+            pin: true,
+            pinSpacing: false,
+            anticipatePin: 1,
+            invalidateOnRefresh: true
+          });
+
+          // the pinned panel shrinks and dims while the next one covers it
+          gsap.to(panel.firstElementChild, {
+            scale: .93, opacity: .35, ease: 'none', transformOrigin: '50% 100%',
+            scrollTrigger: {
+              trigger: next,
+              start: () => 'top ' + Math.min(panel.offsetHeight, innerHeight) + 'px',
+              end: 'top top',
+              scrub: true,
+              invalidateOnRefresh: true
+            }
+          });
+        });
+      });
+
+      // recalculate after images finish loading
+      addEventListener('load', () => ScrollTrigger.refresh());
     }
   </script>
 </body>
