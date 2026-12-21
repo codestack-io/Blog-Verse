@@ -68,13 +68,13 @@
     <section class="articles" id="categories">
       <div class="section-heading rv">
         <h2>Browse<br>categories</h2>
-        <p>{{ categories|length }} topics to explore. Hover over an icon to see how many stories are inside.</p>
+        <p>{{ categories|length }} topics to explore. Hover over an icon to see how many stories are inside, then click to open the category page.</p>
       </div>
 
       {% if categories %}
       <div class="dock" role="list">
         {% for cat in categories %}
-        <a class="dock-item" role="listitem" href="#" data-name="{{ cat.category_name|lower }}"
+        <a class="dock-item" role="listitem" href="{% url 'post_by_category' cat.id %}" data-name="{{ cat.category_name|lower }}"
            aria-label="{{ cat.category_name }}, {{ cat.published_count }} article{{ cat.published_count|pluralize }}">
           <span class="dock-tip">
             <strong>{{ cat.category_name }}</strong>

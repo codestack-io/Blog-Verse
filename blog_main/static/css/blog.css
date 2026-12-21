@@ -226,4 +226,20 @@ h1{text-shadow:5px 4px 0 rgba(255,217,61,.8)}
   .dock{gap:12px 12px;row-gap:52px;min-height:0;padding-bottom:44px}
   .dock-item{width:72px;height:72px}
 }
+/* category page */
+.cat-hero{max-width:1440px;margin:0 auto;padding:30px var(--pad) 50px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.cat-hero h1{font-size:clamp(46px,8.5vw,130px);line-height:.92;word-break:break-word}
+.cat-hero .hero-copy{margin:18px 0 0;max-width:420px}
+.back{display:inline-block;font-weight:700;font-size:14px;margin-bottom:22px;padding:8px 16px;border:2px solid var(--ink);border-radius:30px;transition:transform .3s var(--ease),background .3s}
+.back:hover{background:var(--yellow);transform:translateX(-6px) rotate(-2deg)}
+.cat-banner{height:300px;border-radius:30px;margin:0;animation:float 7s ease-in-out infinite}
+.stat{display:inline-block;margin:20px 8px 0 0;background:var(--ink);color:#fff;border-radius:30px;padding:8px 16px;font-size:13px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 18px;border-radius:30px;border:2px solid var(--ink);font-weight:700;font-size:14px;transition:transform .3s var(--ease),background .3s}
+.chip:hover{background:var(--yellow);transform:translateY(-3px) rotate(-2deg)}
+.chip.on{background:var(--ink);color:#fff}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;border-radius:30px;background:var(--mint)}
+.empty span{font-size:64px;display:block}
+.empty h3{font-family:var(--display);font-size:32px;margin:10px 0}
+@media (max-width:980px){.cat-hero{grid-template-columns:1fr}.cat-banner{height:220px}}
 footer{z-index:4}
