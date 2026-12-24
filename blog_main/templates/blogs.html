@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} | Blog Verse</title>
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+</head>
+<body>
+  <main style="max-width:760px; margin:0 auto; padding:32px 20px;">
+    <a href="{% url 'post_by_category' post.category.slug %}">← {{ post.category.category_name }}</a>
+    <h1>{{ post.title }}</h1>
+    <small>{{ post.created_at|date:"M d, Y" }} · {{ post.author }}</small>
+    {% if post.featured_image %}
+      <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" style="width:100%; border-radius:20px; margin:24px 0;">
+    {% endif %}
+    <div>{{ post.blog_body|linebreaks }}</div>
+  </main>
+</body>
+</html>

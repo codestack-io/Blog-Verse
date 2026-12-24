@@ -32,4 +32,4 @@ def home(request):
         'featured_blogs': featured_blogs,
         'recent_blogs': recent_blogs,
     }
-    return render(request, 'blog.html', context)
+    return render(request, 'home.html', context)

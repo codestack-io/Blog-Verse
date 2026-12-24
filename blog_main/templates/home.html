@@ -74,7 +74,7 @@
       {% if categories %}
       <div class="dock" role="list">
         {% for cat in categories %}
-        <a class="dock-item" role="listitem" href="{% url 'post_by_category' cat.id %}" data-name="{{ cat.category_name|lower }}"
+        <a class="dock-item" role="listitem" href="{% url 'post_by_category' cat.slug %}" data-name="{{ cat.category_name|lower }}"
            aria-label="{{ cat.category_name }}, {{ cat.published_count }} article{{ cat.published_count|pluralize }}">
           <span class="dock-tip">
             <strong>{{ cat.category_name }}</strong>
@@ -120,7 +120,7 @@
 
             <div class="article-meta">
               <span></span>
-              <a href="#" class="read-link">Read article ↗</a>
+              <a href="{{ post.get_absolute_url }}" class="read-link">Read article ↗</a>
             </div>
           </article>
           {% empty %}
@@ -150,7 +150,7 @@
 
             <div class="article-meta">
               <span></span>
-              <a href="#" class="read-link">Read article ↗</a>
+              <a href="{{ post.get_absolute_url }}" class="read-link">Read article ↗</a>
             </div>
           </article>
           {% empty %}
