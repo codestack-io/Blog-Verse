@@ -61,7 +61,7 @@
           <small>{{ post.created_at|date:"M d, Y" }} · {{ post.author }}</small>
           <div class="article-meta">
           <span>{{ post.blog_body|wordcount }} words</span>
-          <a href="{{ post.get_absolute_url }}" class="read-link">Read article ↗</a>
+          <a href="{% url 'blogs' category.slug post.slug %}" class="read-link">Read article ↗</a>
           </div>
         </article>
         {% empty %}

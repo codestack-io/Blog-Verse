@@ -5,17 +5,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ post.title }} | Blog Verse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+  <style>
+    .post { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; font-family: 'DM Sans', sans-serif; }
+    .post .back { display: inline-block; }
+    .post h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em; margin: 24px 0 16px; text-shadow: 3px 3px 0 #ffd93d; }
+    .post .lead { font-size: 1.25rem; line-height: 1.6; color: #444; margin: 0 0 20px; }
+    .post .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9rem; color: #555; }
+    .post .cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 24px; margin: 28px 0 36px; }
+    .post .body { font-size: 1.125rem; line-height: 1.8; overflow-wrap: break-word; }
+    .post .body p { margin: 0 0 1.4em; }
+    .post .end { border-top: 2px solid #101010; padding-top: 24px; margin-top: 40px; }
+  </style>
 </head>
 <body>
-  <main style="max-width:760px; margin:0 auto; padding:32px 20px;">
-    <a href="{% url 'post_by_category' post.category.slug %}">← {{ post.category.category_name }}</a>
-    <h1>{{ post.title }}</h1>
-    <small>{{ post.created_at|date:"M d, Y" }} · {{ post.author }}</small>
-    {% if post.featured_image %}
-      <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" style="width:100%; border-radius:20px; margin:24px 0;">
-    {% endif %}
-    <div>{{ post.blog_body|linebreaks }}</div>
+  <header class="topbar">
+    <a class="brand" href="/"><i>✦</i>Blog Verse</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/#featured">Featured</a>
+      <a href="/#recent">Recent</a>
+      <a href="/#categories">Categories</a>
+    </nav>
+    <div class="header-actions">
+      <a class="login-btn" href="/login/">Login</a>
+      <a class="trial-btn" href="/register/">Register</a>
+    </div>
+  </header>
+
+  <main>
+    <article class="post">
+      <a class="back" href="{% url 'post_by_category' post.category.slug %}">← {{ post.category.category_name }}</a>
+      <h1>{{ post.title }}</h1>
+      <p class="lead">{{ post.short_description }}</p>
+      <div class="meta">
+        <span>By {{ post.author }}</span>
+        <span>{{ post.created_at|date:"M d, Y" }}</span>
+        <span>{{ post.blog_body|wordcount }} words</span>
+      </div>
+      {% if post.featured_image %}
+        <img class="cover" src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+      {% endif %}
+      <div class="body">{{ post.blog_body|linebreaks }}</div>
+      <div class="end">
+        <a class="back" href="{% url 'post_by_category' post.category.slug %}">More in {{ post.category.category_name }}</a>
+      </div>
+    </article>
   </main>
 </body>
 </html>

@@ -120,7 +120,7 @@
 
             <div class="article-meta">
               <span></span>
-              <a href="{{ post.get_absolute_url }}" class="read-link">Read article ↗</a>
+              <a<a href="{% url 'blogs' category.slug post.slug %}" class="read-link">Read article ↗</a>
             </div>
           </article>
           {% empty %}
@@ -150,7 +150,7 @@
 
             <div class="article-meta">
               <span></span>
-              <a href="{{ post.get_absolute_url }}" class="read-link">Read article ↗</a>
+              <a href="{% url 'blogs' category.slug post.slug %}" class="read-link">Read article ↗</a>
             </div>
           </article>
           {% empty %}
