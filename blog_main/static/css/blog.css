@@ -26,7 +26,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .trial-btn{background:var(--ink);color:#fff;padding:12px 22px;border-radius:40px;font-size:14px;font-weight:600;transition:transform .25s var(--ease),background .25s}
 .trial-btn:hover{background:var(--blue);transform:rotate(-3deg) scale(1.05)}
 .menu-toggle{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;cursor:pointer}
+.search-form { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 18px; background: #fff; border: 2px solid #111; border-radius: 999px; box-shadow: 3px 3px 0 #111; transition: box-shadow .2s, transform .2s, border-color .2s; }
+.search-form:focus-within { border-color: #2f6fe4; box-shadow: 5px 5px 0 #2f6fe4; transform: translate(-2px, -2px); }
+.search-form input { width: 180px; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 14px 'DM Sans', sans-serif; color: #111; transition: width .3s; }
+.search-form input:focus { width: 230px; }
+.search-form button { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #111; color: #fff; cursor: pointer; transition: background .2s; }
+.search-form button:hover, .search-form button:focus-visible { background: #2f6fe4; }
 
+@media (max-width: 1100px) {
+  .topbar { flex-wrap: wrap; }
+  .topbar .search-form { order: 5; flex: 1 0 100%; }
+  .search-form input, .search-form input:focus { flex: 1; width: auto; }
+}
 /* hero */
 .hero{position:relative;max-width:1440px;margin:0 auto;padding:30px var(--pad) 60px;display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:center}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(54px,10.5vw,170px);line-height:.88;letter-spacing:-.055em}

@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search | Blog Verse</title>
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><i>✦</i>Blog Verse</a>
+    {% include "search_form.html" %}
+  </header>
+
+  <main>
+    <section class="articles">
+      <div class="section-heading">
+        <h2>Search results</h2>
+        {% if keyword %}
+        <p>{{ posts|length }} result{{ posts|length|pluralize }} for “{{ keyword }}”</p>
+        {% else %}
+        <p>Type something in the search box.</p>
+        {% endif %}
+      </div>
+
+      <div class="article-grid">
+        {% for post in posts %}
+        <article class="article-card">
+          <span class="category">{{ post.category.category_name }}</span>
+          {% if post.featured_image %}
+          <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="featured-image">
+          {% endif %}
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.short_description }}</p>
+          <small>{{ post.created_at|timesince }} ago · {{ post.author }}</small>
+          <div class="article-meta">
+            <a href="{% url 'blogs' post.category.slug post.slug %}" class="read-link">Read article ↗</a>
+          </div>
+        </article>
+        {% empty %}
+          {% if keyword %}<p>No articles found. Try a different word.</p>{% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>
