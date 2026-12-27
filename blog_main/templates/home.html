@@ -33,12 +33,7 @@
   .topbar .search-form button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: #111; color: #fff; cursor: pointer; }
   .topbar .search-form button:hover { background: #2f6fe4; }
 </style>
-   <form class="search-form" action="{% url 'search' %}" method="get" role="search">
-  <input type="search" name="keyword" value="{{ keyword }}" placeholder="Search articles" aria-label="Search articles" required>
-  <button type="submit" aria-label="Search">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-  </button>
-</form>
+  {% include "search_form.html" %}
     <div class="header-actions">
       <a class="login-btn" href="/login/">Login</a>
       <a class="trial-btn" href="/register/">Register</a>

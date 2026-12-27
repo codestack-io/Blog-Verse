@@ -1,0 +1,21 @@
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Blog Verse home"><i>✦</i>Blog Verse</a>
+
+  <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="/#featured">Featured</a>
+    <a href="/#recent">Recent</a>
+    <a href="/#categories">Categories</a>
+    <a href="/#about">About</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+
+  {% include "search_form.html" %}
+
+  <div class="header-actions">
+    <a class="login-btn" href="/login/">Login</a>
+    <a class="trial-btn" href="/register/">Register</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"
+      onclick="this.setAttribute('aria-expanded', document.getElementById('mainNav').classList.toggle('open'))">☰</button>
+  </div>
+</header>

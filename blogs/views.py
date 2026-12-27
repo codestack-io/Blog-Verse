@@ -30,7 +30,7 @@ def search(request):
             Q(title__icontains=keyword) |
             Q(short_description__icontains=keyword) |
             Q(blog_body__icontains=keyword),   # your main content field
-            status='Published'                 # your published filter
+            status='published'                 # your published filter
         ).order_by('-created_at')
 
     return render(request, 'search.html', {'posts': posts, 'keyword': keyword})
