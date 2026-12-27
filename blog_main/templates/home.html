@@ -35,8 +35,8 @@
 </style>
   {% include "search_form.html" %}
     <div class="header-actions">
-      <a class="login-btn" href="/login/">Login</a>
-      <a class="trial-btn" href="/register/">Register</a>
+      <a class="login-btn" href="{% url 'login' %}">Login</a>
+      <a class="trial-btn" href="{% url 'register' %}">Register</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     </div>
   </header>

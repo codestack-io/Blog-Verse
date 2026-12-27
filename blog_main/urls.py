@@ -16,4 +16,6 @@ urlpatterns = [
     path('category/',include('blogs.urls')),
     path('test-404/', lambda request: render(request, '404.html', status=404)),
     path('blog/search/', BlogsView.search, name = 'search'),
+    path('register/', views.register , name='register'),
+    path('login/', views.login_view , name='login'),
 ] + static (settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

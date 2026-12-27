@@ -33,3 +33,8 @@ def home(request):
         'recent_blogs': recent_blogs,
     }
     return render(request, 'home.html', context)
+
+def register(request):
+    return render(request, 'register.html')
+def login_view(request):
+    return render(request, 'login.html')
