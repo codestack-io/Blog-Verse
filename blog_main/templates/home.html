@@ -120,7 +120,7 @@
 
             <div class="article-meta">
               <span></span>
-              <a<a href="{% url 'blogs' category.slug post.slug %}" class="read-link">Read article ↗</a>
+              <a href="{% url 'blogs' post.category.slug post.slug %}" class="read-link">Read article ↗</a>
             </div>
           </article>
           {% empty %}
@@ -150,7 +150,7 @@
 
             <div class="article-meta">
               <span></span>
-              <a href="{% url 'blogs' category.slug post.slug %}" class="read-link">Read article ↗</a>
+              <a href="{% url 'blogs' post.category.slug post.slug %}" class="read-link">Read article ↗</a>
             </div>
           </article>
           {% empty %}
@@ -373,5 +373,6 @@
       addEventListener('load', () => ScrollTrigger.refresh());
     }
   </script>
+  {% include "drawer.html" %}
 </body>
 </html>

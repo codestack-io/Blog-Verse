@@ -1,0 +1,110 @@
+<aside class="about-drawer" id="aboutDrawer" aria-label="About us">
+  <button type="button" class="about-tab" aria-expanded="false" aria-controls="aboutPanel">About us</button>
+  <div class="about-panel" id="aboutPanel">
+    <button type="button" class="about-close" aria-label="Close About us">✕</button>
+    <div class="about-art" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+        <g class="floaty">
+          <g class="obj on">
+            <path d="M85 55H190L222 87V245H85Z" fill="#fbf8f1"/><path d="M190 55V87H222Z" fill="#d9d2c3"/>
+            <path d="M108 84H170M108 208H198M108 224H174" stroke="#b9b2a3" stroke-width="7" stroke-linecap="round"/>
+            <g fill="none" stroke="#101010" stroke-width="5"><circle cx="128" cy="132" r="21"/><circle cx="180" cy="132" r="21"/><path d="M149 130Q154 124 159 130"/></g>
+            <g class="eyes"><circle cx="128" cy="134" r="6"/><circle cx="180" cy="134" r="6"/></g>
+            <path d="M134 174Q154 190 174 174" fill="none" stroke="#101010" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g class="obj">
+            <path d="M48 90Q100 68 150 98Q200 68 252 90V225Q200 205 150 232Q100 205 48 225Z" fill="#fbf8f1" stroke="#2f6fe4" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M150 98V232" stroke="#d9d2c3" stroke-width="4"/>
+            <g class="eyes"><circle cx="108" cy="140" r="9"/><circle cx="192" cy="140" r="9"/></g>
+            <ellipse cx="150" cy="178" rx="13" ry="17" fill="#101010"/>
+          </g>
+          <g class="obj">
+            <g transform="rotate(20 150 150)">
+              <rect x="115" y="62" width="70" height="152" fill="#ffd93d"/><rect x="115" y="38" width="70" height="28" rx="12" fill="#ffc1d5"/>
+              <path d="M115 214H185L150 265Z" fill="#e8b98a"/><path d="M138 248H162L150 265Z" fill="#101010"/>
+              <g class="eyes"><circle cx="134" cy="125" r="7"/><circle cx="166" cy="125" r="7"/></g>
+              <path d="M132 165Q150 150 168 165" fill="none" stroke="#101010" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+        <g fill="none" stroke="#3fc1ff" stroke-width="11" stroke-linecap="round" filter="url(#chalk)">
+          <path class="mark on" d="M40 85Q50 45 90 30M215 28Q250 45 262 80M38 215Q48 255 85 272M262 218Q252 255 220 272"/>
+          <path class="mark" d="M150 14V36M45 50L65 68M255 50L235 68M20 155H42M258 155H280M60 262L76 246M240 262L224 246"/>
+          <path class="mark" d="M55 35H30V70M245 35H270V70M30 230V268H58M270 230V268H242"/>
+        </g>
+      </svg>
+    </div>
+    <h2>About Blog Verse</h2>
+    <p>Blog Verse is a home for thoughtful stories, fresh perspectives, technology and creativity.</p>
+    <h3>Read</h3>
+    <p>Explore articles by category, from education to artificial intelligence.</p>
+    <h3>Share</h3>
+    <p>Create an account and join our community of curious minds.</p>
+    <a class="about-cta" href="/register/">Join Blog Verse</a>
+  </div>
+</aside>
+
+<style>
+  .about-drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(380px, 82vw); z-index: 1000; transform: translateX(100%); transition: transform .4s ease; font-family: 'DM Sans', sans-serif; }
+  .about-drawer.open { transform: none; }
+  .about-tab { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; padding: 20px 11px; border: 0; border-radius: 14px 0 0 14px; background: #101010; color: #fff; font: 700 .9rem 'DM Sans', sans-serif; cursor: pointer; }
+  .about-panel { box-sizing: border-box; height: 100%; overflow-y: auto; padding: 72px 32px 32px; background: #ffd93d; color: #101010; line-height: 1.6; visibility: hidden; transition: visibility .4s; }
+  .about-drawer.open .about-panel { visibility: visible; }
+  .about-panel h2 { font: 800 2.2rem/1.1 'Bricolage Grotesque', sans-serif; margin: 0 0 16px; }
+  .about-panel h3 { font: 700 1.2rem 'Bricolage Grotesque', sans-serif; margin: 24px 0 4px; }
+  .about-panel p { margin: 0; }
+  .about-close { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border: 2px solid #101010; border-radius: 50%; background: transparent; color: #101010; cursor: pointer; }
+  .about-cta { display: inline-block; margin-top: 28px; padding: 12px 22px; border-radius: 40px; background: #101010; color: #fff; font-weight: 700; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) { .about-drawer, .about-panel { transition: none; } }
+  .about-art { margin: 0 0 24px; border-radius: 16px; background: radial-gradient(#9a4526, #5e2414); cursor: pointer; }
+  .about-art svg { display: block; width: 100%; max-height: 300px; }
+  .about-art .obj, .about-art .mark { display: none; }
+  .about-art .obj.on { display: inline; transform-origin: 150px 150px; animation: pop .45s cubic-bezier(.3,1.7,.5,1); }
+  .about-art .mark.on { display: inline; }
+  .about-art .floaty { animation: floaty 3s ease-in-out infinite; }
+  .about-art .eyes { fill: #101010; transform-box: fill-box; transform-origin: center; animation: blink 3.2s infinite; }
+  @keyframes floaty { 50% { transform: translateY(-9px); } }
+  @keyframes pop { from { transform: scale(.6) rotate(-10deg); } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  @media (prefers-reduced-motion: reduce) { .about-art * { animation: none !important; } }
+</style>
+
+<script>
+(() => {
+  const drawer = document.getElementById('aboutDrawer');
+  const tab = drawer.querySelector('.about-tab');
+  const set = open => {
+    drawer.classList.toggle('open', open);
+    tab.setAttribute('aria-expanded', open);
+  };
+
+  // mouse: open on hover, close when the cursor leaves
+  drawer.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(true); });
+  drawer.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
+
+  // touch and keyboard: tap or press Enter on the tab
+  tab.addEventListener('click', e => set(e.pointerType === 'mouse' || !drawer.classList.contains('open')));
+  drawer.querySelector('.about-close').addEventListener('click', () => set(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+
+  // the existing "About" links open the drawer too
+  document.querySelectorAll('a[href="#about"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    set(true);
+  }));
+
+  // cycle objects and marks while the drawer is open
+  const art = drawer.querySelector('.about-art');
+  const groups = ['.obj', '.mark'].map(c => [...art.querySelectorAll(c)]);
+  let step = 0;
+  const next = () => {
+    step++;
+    groups.forEach(g => g.forEach((el, i) => el.classList.toggle('on', i === step % g.length)));
+  };
+  art.addEventListener('click', next);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { if (drawer.classList.contains('open')) next(); }, 1400);
+  }
+})();
+</script>

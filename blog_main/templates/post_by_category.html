@@ -79,7 +79,7 @@
       <div class="section-heading rv"><h2>More<br>categories</h2></div>
       <div class="chips rv">
         {% for c in categories %}
-        <a class="chip{% if c.id == category.id %} on{% endif %}" href="{% url 'post_by_category' c.id %}">{{ c.category_name }}</a>
+        <a class="chip{% if c.id == category.id %} on{% endif %}" href="{% url 'post_by_category' c.slug %}">{{ c.category_name }}</a>
         {% endfor %}
       </div>
     </section>
