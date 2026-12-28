@@ -1,7 +1,11 @@
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.forms import AuthenticationForm
 from django.db.models import Count, Q
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from .forms import RegistrationForm
 from blogs.models import category, blog
-
+from django.contrib import auth
 
 def home(request):
     # All categories, with a count of PUBLISHED posts only (drafts are not counted)
@@ -35,6 +39,38 @@ def home(request):
     return render(request, 'home.html', context)
 
 def register(request):
-    return render(request, 'register.html')
+    if request.method == 'POST':
+        form = RegistrationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                'Your account has been created successfully!'
+            )
+            return redirect('register')
+    else:
+        form = RegistrationForm()
+    context = {'form': form}
+    return render(request, 'register.html', context)
+
+
 def login_view(request):
-    return render(request, 'login.html')
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            username = form.cleaned_data.get('username')
+            password = form.cleaned_data.get('password')
+            user= auth.authenticate(request, username=username, password=password)
+            if user is not None:
+                  auth.login(request,user)
+            
+            return redirect('home')
+    else:
+        form = AuthenticationForm()
+    context = {'form': form}
+
+    return render(request, 'login.html', context)
+
+def logout_view(request):
+    auth.logout(request)
+    return redirect('home')
