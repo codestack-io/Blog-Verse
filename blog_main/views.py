@@ -6,6 +6,8 @@ from django.shortcuts import redirect, render
 from .forms import RegistrationForm
 from blogs.models import category, blog
 from django.contrib import auth
+from django.contrib.auth.decorators import login_required
+
 
 def home(request):
     # All categories, with a count of PUBLISHED posts only (drafts are not counted)
@@ -64,7 +66,7 @@ def login_view(request):
             if user is not None:
                   auth.login(request,user)
             
-            return redirect('home')
+            return redirect('dashboard')
     else:
         form = AuthenticationForm()
     context = {'form': form}
@@ -74,3 +76,34 @@ def login_view(request):
 def logout_view(request):
     auth.logout(request)
     return redirect('home')
+
+@login_required(login_url='login')
+def dashboard(request):
+    posts = (blog.objects
+             .filter(author=request.user)
+             .select_related('category')
+             .order_by('-created_at'))
+    total = posts.count()
+    published = posts.filter(status='published').count()
+
+    categories = category.objects.annotate(
+        published_count=Count('blog', filter=Q(blog__status='published'))
+    ).order_by('category_name')
+
+    return render(request, 'dashboard/dashboard.html', {
+        'posts': posts,
+        'total': total,
+        'published': published,
+        'drafts': total - published,
+        'categories': categories,
+    })
+
+def categories (request):
+      return render(request, 'dashboard/categories.html', {
+        'categories': category.objects.annotate(
+            published_count=Count('blog', filter=Q(blog__status='published'))
+        ).order_by('category_name')
+      })
+
+def add_category(request):
+    return render(request, 'dashboard/add_category.html')

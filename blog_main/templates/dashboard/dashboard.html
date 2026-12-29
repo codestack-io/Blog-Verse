@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Blog Verse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}?v=7">
+  <style>
+    .dash { max-width: 1100px; margin: 0 auto; padding: 20px var(--pad) 80px; }
+    .dash-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+    .dash-head h1 { font-size: clamp(36px, 6vw, 72px); filter: none; overflow-wrap: anywhere; }
+    .dash-actions { display: flex; gap: 10px; align-items: center; }
+    .dash-btn { padding: 12px 22px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font: 700 14px var(--body); cursor: pointer; }
+    .dash-btn.main { background: var(--yellow); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 34px 0; }
+    .stat-box { padding: 24px; border-radius: 26px; background: var(--pink); }
+    .stat-box:nth-child(2) { background: var(--mint); }
+    .stat-box:nth-child(3) { background: var(--lilac); }
+    .stat-box b { display: block; font: 800 56px var(--display); }
+    .posts { background: #fff; border: 2px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--yellow); padding: 10px 24px; overflow-x: auto; }
+    .posts table { width: 100%; border-collapse: collapse; text-align: left; }
+    .posts th, .posts td { padding: 14px 10px; border-bottom: 1px solid #eee; }
+    .posts tr:last-child td { border-bottom: 0; }
+    .tag { padding: 5px 12px; border-radius: 30px; font-size: 12px; font-weight: 700; background: var(--lilac); }
+    .tag.published { background: var(--mint); }
+    .dash-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+.dash-layout .dash { width: 100%; padding: 20px 0 80px; }
+.sidebar { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto; margin-top: 20px; padding: 20px; background: var(--ink); color: #fff; border-radius: 26px; }
+.sidebar h2 { margin: 0 0 14px; font: 800 24px var(--display); }
+.sidebar a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 14px; font-size: 14px; font-weight: 500; }
+.sidebar a:hover { background: var(--yellow); color: var(--ink); }
+@media (max-width: 800px) { .dash-layout { grid-template-columns: 1fr; } .sidebar { position: static; max-height: 260px; } }
+  </style>
+</head>
+<body>
+  {% include "header.html" %}
+
+  <div class="dash-layout">
+  <aside class="sidebar">
+    <h2>Categories</h2>
+    <nav aria-label="Categories">
+      {% for cat in categories %}
+        <a href="{% url 'post_by_category' cat.slug %}">
+          <span>{{ cat.category_name }}</span>
+          <span>{{ cat.published_count }}</span>
+        </a>
+      {% empty %}
+        <p>No categories yet.</p>
+      {% endfor %}
+    </nav>
+  </aside>
+
+  <main class="dash">
+    <div class="dash-head">
+      <h1>Hello, {{ user.username }}</h1>
+      <div class="dash-actions">
+        {% if user.is_staff %}
+          <a class="dash-btn main" href="{% url 'admin:blogs_blog_add' %}">Write a post</a>
+        {% endif %}
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="dash-btn" type="submit">Log out</button>
+        </form>
+      </div>
+    </div>
+
+    <section class="stats">
+      <div class="stat-box"><b>{{ total }}</b>Total posts</div>
+      <div class="stat-box"><b>{{ published }}</b>Published</div>
+      <div class="stat-box"><b>{{ drafts }}</b>Drafts</div>
+    </section>
+
+    <section class="posts">
+      <table>
+        <thead>
+          <tr><th>Title</th><th>Category</th><th>Status</th><th>Created</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for post in posts %}
+          <tr>
+            <td>{{ post.title }}</td>
+            <td>{{ post.category.category_name }}</td>
+            <td><span class="tag {{ post.status }}">{{ post.status|title }}</span></td>
+            <td>{{ post.created_at|date:"d M Y" }}</td>
+            <td>
+              {% if post.status == 'published' %}
+                <a href="{% url 'blogs' post.category.slug post.slug %}"><b>View</b></a>
+              {% endif %}
+              {% if user.is_staff %}
+                <a href="{% url 'admin:blogs_blog_change' post.id %}"><b>Edit</b></a>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5">You have no posts yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
