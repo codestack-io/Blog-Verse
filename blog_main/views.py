@@ -1,81 +1,66 @@
-from django.contrib import messages
-from django.contrib.auth import login
+from django.contrib import auth, messages
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
+from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Q
 from django.shortcuts import redirect, render
-from .forms import RegistrationForm
-from blogs.models import category, blog
-from django.contrib import auth
-from django.contrib.auth.decorators import login_required
+from django.utils.text import slugify
+from django.views.decorators.http import require_POST
+
+from blogs.models import blog, category
+from .forms import CategoryForm, RegistrationForm
 
 
-def home(request):
-    # All categories, with a count of PUBLISHED posts only (drafts are not counted)
-    categories = category.objects.annotate(
+def get_categories():
+    # Counts published posts only
+    return category.objects.annotate(
         published_count=Count('blog', filter=Q(blog__status='published'))
     ).order_by('category_name')
 
-    # Featured + published posts, newest first
-    featured_blogs = (
-        blog.objects
-        .filter(is_featured=True, status='published')
-        .select_related('category', 'author')
-        .order_by('-created_at')[:6]
-    )
 
-    recent_blogs= (
-        blog.objects
-        .filter(is_featured=False, status='published')
-        .select_related('category', 'author')
-        .order_by('-created_at')[:6]
-        
-        
-        )
+def home(request):
+    published = (blog.objects
+                 .filter(status='published')
+                 .select_related('category', 'author')
+                 .order_by('-created_at'))
 
-    
-    context = {
-        'categories': categories,
-        'featured_blogs': featured_blogs,
-        'recent_blogs': recent_blogs,
-    }
-    return render(request, 'home.html', context)
+    return render(request, 'home.html', {
+        'categories': get_categories(),
+        'featured_blogs': published.filter(is_featured=True)[:6],
+        'recent_blogs': published.filter(is_featured=False)[:6],
+    })
+
 
 def register(request):
     if request.method == 'POST':
         form = RegistrationForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(
-                request,
-                'Your account has been created successfully!'
-            )
-            return redirect('register')
+            messages.success(request, 'Your account has been created. Please log in.')
+            return redirect('login')
     else:
         form = RegistrationForm()
-    context = {'form': form}
-    return render(request, 'register.html', context)
+
+    return render(request, 'register.html', {'form': form})
 
 
 def login_view(request):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
         if form.is_valid():
-            username = form.cleaned_data.get('username')
-            password = form.cleaned_data.get('password')
-            user= auth.authenticate(request, username=username, password=password)
-            if user is not None:
-                  auth.login(request,user)
-            
+            auth.login(request, form.get_user())
             return redirect('dashboard')
     else:
         form = AuthenticationForm()
-    context = {'form': form}
 
-    return render(request, 'login.html', context)
+    return render(request, 'login.html', {'form': form})
 
+
+@require_POST
 def logout_view(request):
     auth.logout(request)
     return redirect('home')
+
 
 @login_required(login_url='login')
 def dashboard(request):
@@ -86,24 +71,38 @@ def dashboard(request):
     total = posts.count()
     published = posts.filter(status='published').count()
 
-    categories = category.objects.annotate(
-        published_count=Count('blog', filter=Q(blog__status='published'))
-    ).order_by('category_name')
-
     return render(request, 'dashboard/dashboard.html', {
         'posts': posts,
         'total': total,
         'published': published,
         'drafts': total - published,
-        'categories': categories,
+        'categories': get_categories(),
     })
 
-def categories (request):
-      return render(request, 'dashboard/categories.html', {
-        'categories': category.objects.annotate(
-            published_count=Count('blog', filter=Q(blog__status='published'))
-        ).order_by('category_name')
-      })
 
+@login_required(login_url='login')
+def categories(request):
+    if not request.user.is_staff:
+        raise PermissionDenied
+    return render(request, 'dashboard/categories.html', {'categories': get_categories()})
+
+
+@login_required(login_url='login')
 def add_category(request):
-    return render(request, 'dashboard/add_category.html')
+    if not request.user.is_staff:
+        raise PermissionDenied
+
+    if request.method == 'POST':
+        form = CategoryForm(request.POST, request.FILES)
+        if form.is_valid():
+            new_category = form.save(commit=False)
+            new_category.slug = slugify(new_category.category_name)
+            new_category.save()
+            return redirect('dashboard_categories')
+    else:
+        form = CategoryForm()
+
+    return render(request, 'dashboard/add_category.html', {
+        'form': form,
+        'categories': get_categories(),
+    })

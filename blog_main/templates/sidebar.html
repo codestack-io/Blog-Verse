@@ -1,0 +1,72 @@
+<style>
+  .side { position: sticky; top: 20px; align-self: start; display: flex; flex-direction: column; height: calc(100vh - 40px); margin-top: 20px; padding: 16px 14px; background: #fff; border: 1px solid #e6e4df; border-radius: 18px; box-shadow: 0 8px 30px rgba(16,16,16,.06); }
+  .side svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .side-dots { display: flex; gap: 7px; margin: 0 4px 16px; }
+  .side-dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+  .side-dots i:nth-child(2) { background: #febc2e; }
+  .side-dots i:nth-child(3) { background: #28c840; }
+  .side-brand { margin: 0 8px 18px; font: 800 20px var(--display); }
+  .side-brand b { color: var(--blue); }
+  .side-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+  .side-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border: 0; border-radius: 9px; background: none; color: #6f6d68; font: 500 14px var(--body); text-align: left; cursor: pointer; list-style: none; }
+  .side-item:hover { background: #f5f4f0; color: var(--ink); }
+  .side-item.on { background: #eef3fd; color: var(--blue); font-weight: 700; }
+  .side-group { margin: 10px 0; padding: 10px 0; border-block: 1px solid #eeece7; }
+  .side-group summary::-webkit-details-marker { display: none; }
+  .side-group summary::after { content: "+"; margin-left: auto; font-size: 18px; }
+  .side-group[open] summary::after { content: "−"; }
+  .side-sub { padding-left: 40px; }
+  .side-sub span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side-count { min-width: 26px; padding: 2px 6px; border: 1px solid #e6e4df; border-radius: 7px; color: var(--blue); font-size: 12px; font-weight: 700; text-align: center; }
+  .side-user { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px; border: 1px solid #e6e4df; border-radius: 12px; font-size: 13px; overflow: hidden; }
+  .side-user i { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); font-style: normal; font-weight: 700; }
+  @media (max-width: 800px) { .side { position: static; height: auto; } }
+</style>
+
+<aside class="side">
+  <div class="side-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="side-brand"><b>✦</b> Blog Verse</p>
+
+  <div class="side-scroll">
+    <a class="side-item" href="{% url 'home' %}">
+      <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Home
+    </a>
+    <a class="side-item on" href="{% url 'dashboard' %}" aria-current="page">
+      <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard
+    </a>
+    <a class="side-item" href="#my-posts">
+      <svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></svg>My posts
+    </a>
+
+    <details class="side-group" open>
+      <summary class="side-item">
+        <svg viewBox="0 0 24 24"><path d="M3 6h6l2 3h10v11H3z"/></svg>Categories
+      </summary>
+      {% for cat in categories %}
+        <a class="side-item side-sub" href="{% url 'post_by_category' cat.slug %}">
+          <span>{{ cat.category_name|title }}</span>
+          <span class="side-count">{{ cat.published_count }}</span>
+        </a>
+      {% empty %}
+        <span class="side-item side-sub">No categories yet</span>
+      {% endfor %}
+    </details>
+  </div>
+
+{% if user.is_staff %}
+  <a class="side-item" href="{% url 'dashboard_categories' %}">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Manage categories
+  </a>
+{% endif %}
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button class="side-item" type="submit">
+      <svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10"/></svg>Log out
+    </button>
+  </form>
+
+  <div class="side-user">
+    <i>{{ user.username|slice:":1"|upper }}</i>
+    <b>{{ user.username }}</b>
+  </div>
+</aside>

@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories | Blog Verse</title>
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}?v=8">
+  <style>
+    .dash-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+    .dash { min-width: 0; padding: 20px 0 80px; }
+    .dash h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1; filter: none; margin-bottom: 20px; }
+    .add summary { display: inline-block; list-style: none; padding: 12px 22px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); font-weight: 700; cursor: pointer; }
+    .add summary::-webkit-details-marker { display: none; }
+    .add form { max-width: 460px; margin-top: 16px; padding: 24px; background: #fff; border: 2px solid var(--ink); border-radius: 24px; }
+    .add label { display: block; margin-bottom: 6px; font-weight: 700; }
+    .add input { width: 100%; margin-bottom: 14px; padding: 10px 14px; font: inherit; border: 2px solid var(--ink); border-radius: 12px; }
+    .add button { padding: 12px 22px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 700 14px var(--body); cursor: pointer; }
+    .add .errorlist { color: #c62828; font-size: 13px; }
+    .list { margin-top: 30px; padding: 10px 24px; overflow-x: auto; background: #fff; border: 2px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--yellow); }
+    .list table { width: 100%; border-collapse: collapse; text-align: left; }
+    .list th, .list td { padding: 14px 10px; border-bottom: 1px solid #eee; }
+    .list tr:last-child td { border-bottom: 0; }
+    .list td:last-child { white-space: nowrap; }
+    .act { display: inline-grid; place-items: center; width: 36px; height: 36px; margin-right: 6px; border: 2px solid var(--ink); border-radius: 50%; background: var(--mint); }
+    .act.edit { background: var(--yellow); }
+    .act:hover { background: var(--ink); color: #fff; }
+    .act svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 800px) { .dash-layout { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  {% include "header.html" %}
+
+  <div class="dash-layout">
+    {% include "sidebar.html" %}
+
+    <main class="dash">
+      <h1>Categories</h1>
+
+      <details class="add" {% if form.errors %}open{% endif %}>
+        <summary>+ Add new category</summary>
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit">Save category</button>
+        </form>
+      </details>
+
+      <section class="list">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Published posts</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            {% for cat in categories %}
+            <tr>
+              <td>{{ cat.category_name|title }}</td>
+              <td>{{ cat.published_count }}</td>
+              <td>
+  <a class="act" href="{% url 'post_by_category' cat.slug %}" title="View" aria-label="View {{ cat.category_name }}">
+    <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+  </a>
+  <a class="act edit" href="{% url 'admin:blogs_category_change' cat.id %}" title="Edit" aria-label="Edit {{ cat.category_name }}">
+    <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>
+  </a>
+</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">No categories yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
