@@ -38,14 +38,7 @@
     <main class="dash">
       <h1>Categories</h1>
 
-      <details class="add" {% if form.errors %}open{% endif %}>
-        <summary>+ Add new category</summary>
-        <form method="post" enctype="multipart/form-data">
-          {% csrf_token %}
-          {{ form.as_p }}
-          <button type="submit">Save category</button>
-        </form>
-      </details>
+      <a href="{% url 'add_category' %}" style="display:inline-block;padding:12px 22px;border:2px solid #101010;border-radius:999px;background:#ffd93d;font-weight:700">+ Add new category</a>
 
       <section class="list">
         <table>
@@ -61,7 +54,7 @@
   <a class="act" href="{% url 'post_by_category' cat.slug %}" title="View" aria-label="View {{ cat.category_name }}">
     <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
   </a>
-  <a class="act edit" href="{% url 'admin:blogs_category_change' cat.id %}" title="Edit" aria-label="Edit {{ cat.category_name }}">
+  <a class="act edit" href="{% url 'edit_category' cat.id %}" title="Edit" aria-label="Edit {{ cat.category_name }}">
     <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>
   </a>
 </td>

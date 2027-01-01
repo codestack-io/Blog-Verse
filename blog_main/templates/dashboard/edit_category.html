@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit category | Blog Verse</title>
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}?v=8">
+  <style>
+    .edit-card { max-width: 520px; margin: 30px auto 80px; padding: 30px; background: #fff; border: 2px solid #101010; border-radius: 26px; box-shadow: 8px 8px 0 #ffd93d; }
+    .edit-card h1 { font-size: 44px; line-height: 1; filter: none; margin-bottom: 24px; }
+    .edit-card label { display: block; margin-bottom: 8px; font-weight: 700; }
+    .edit-card input[type="text"] { width: 100%; padding: 12px 16px; font: inherit; border: 2px solid #101010; border-radius: 14px; }
+    .edit-card button { margin: 20px 14px 0 0; padding: 12px 24px; border: 2px solid #101010; border-radius: 999px; background: #ffd93d; font: 700 14px 'DM Sans', sans-serif; cursor: pointer; }
+    .edit-card .errorlist { color: #c62828; font-size: 13px; }
+  </style>
+</head>
+<body>
+  {% include "header.html" %}
+
+  <main class="edit-card">
+    <h1>Edit category</h1>
+
+    <form method="post">
+      {% csrf_token %}
+      <label for="{{ form.category_name.id_for_label }}">Category name</label>
+      {{ form.category_name }}
+      {{ form.category_name.errors }}
+
+      <button type="submit">Update category</button>
+      <a href="{% url 'dashboard_categories' %}">Cancel</a>
+    </form>
+  </main>
+</body>
+</html>

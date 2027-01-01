@@ -20,6 +20,6 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
     path('dashboard/categories/', views.categories, name='dashboard_categories'),
     path('dashboard/categories/add/', views.add_category, name='add_category'),
-
+    path('dashboard/categories/edit/<int:pk>/', views.edit_category, name='edit_category'),
     path('test-404/', lambda request: render(request, '404.html', status=404)),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

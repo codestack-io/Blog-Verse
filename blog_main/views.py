@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Q
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
 from django.views.decorators.http import require_POST
 
@@ -93,7 +93,7 @@ def add_category(request):
         raise PermissionDenied
 
     if request.method == 'POST':
-        form = CategoryForm(request.POST, request.FILES)
+        form = CategoryForm(request.POST)
         if form.is_valid():
             new_category = form.save(commit=False)
             new_category.slug = slugify(new_category.category_name)
@@ -103,6 +103,21 @@ def add_category(request):
         form = CategoryForm()
 
     return render(request, 'dashboard/add_category.html', {
+        'form': form,
+        'categories': get_categories(),
+    })
+
+def edit_category(request, pk):
+    item = get_object_or_404(category, pk=pk)
+    if request.method == 'POST':
+        form = CategoryForm(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect('dashboard_categories')
+    else:
+        form = CategoryForm(instance=item)
+
+    return render(request, 'dashboard/edit_category.html', {
         'form': form,
         'categories': get_categories(),
     })

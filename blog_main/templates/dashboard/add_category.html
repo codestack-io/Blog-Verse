@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add category | Blog Verse</title>
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}?v=8">
+  <style>
+    .dash-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+    .dash { min-width: 0; padding: 20px 0 80px; }
+    .dash h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1; filter: none; margin-bottom: 24px; }
+    .card { max-width: 520px; padding: 28px; background: #fff; border: 2px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--yellow); }
+    .card label { display: block; margin-bottom: 8px; font-weight: 700; }
+    .card input[type="text"] { width: 100%; padding: 12px 16px; font: inherit; border: 2px solid var(--ink); border-radius: 14px; }
+    .card input:focus { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .card .errorlist { margin: 8px 0 0; padding-left: 18px; color: #c62828; font-size: 13px; }
+    .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .btn { padding: 12px 22px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font: 700 14px var(--body); cursor: pointer; }
+    .btn.main { background: var(--yellow); }
+    @media (max-width: 800px) { .dash-layout { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  {% include "header.html" %}
+
+  <div class="dash-layout">
+    {% include "sidebar.html" %}
+
+    <main class="dash">
+      <h1>Add category</h1>
+
+      <form class="card" method="post" action="{% url 'add_category' %}">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <label for="{{ form.category_name.id_for_label }}">Category name</label>
+        {{ form.category_name }}
+        {{ form.category_name.errors }}
+
+        <div class="buttons">
+          <button class="btn main" type="submit">Save category</button>
+          <a class="btn" href="{% url 'dashboard_categories' %}">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
