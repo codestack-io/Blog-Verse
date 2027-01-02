@@ -72,29 +72,44 @@
           <thead>
             <tr><th>Category</th><th>Status</th><th>Created</th><th>Action</th></tr>
           </thead>
-          <tbody>
-            {% for post in posts %}
-            <tr>
-              
-              <td>{{ post.category.category_name }}</td>
-              <td><span class="tag {{ post.status }}">{{ post.status|title }}</span></td>
-              <td>{{ post.created_at|date:"d M Y" }}</td>
-              <td>
-                {% if post.status == 'published' %}
-                  <a href="{% url 'blogs' post.category.slug post.slug %}"><b>View</b></a>
-                {% endif %}
-                {% if user.is_staff %}
-                  <a href="{% url 'admin:blogs_blog_change' post.id %}"><b>Edit</b></a>
-                {% endif %}
-              </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="5">You have no posts yet.</td></tr>
-            {% endfor %}
-          </tbody>
+         <tbody>
+  {% for post in posts %}
+  <tr>
+    <td>{{ post.category.category_name }}</td>
+    <td><span class="tag {{ post.status }}">{{ post.status|title }}</span></td>
+    <td>{{ post.created_at|date:"d M Y" }}</td>
+    <td>
+      {% if post.status == 'published' %}
+        <a href="{% url 'blogs' post.category.slug post.slug %}" title="View" aria-label="View">
+          <i data-lucide="eye"></i>
+        </a>
+      {% endif %}
+      {% if user.is_staff %}
+        <a href="{% url 'edit_category' post.id %}" title="Edit" aria-label="Edit">
+          <i data-lucide="pencil"></i>
+        </a>
+       <form method="post" action="{% url 'delete_post' post.pk %}" style="display: inline;"
+      onsubmit="return confirm('Delete this post permanently?');">
+    {% csrf_token %}
+  <button type="submit" title="Delete" aria-label="Delete"
+          style="background: none; border: 0; padding: 0; cursor: pointer; color: inherit;">
+    <i data-lucide="trash-2"></i>
+  </button>
+</form>
+      {% endif %}
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">You have no posts yet.</td></tr>
+  {% endfor %}
+</tbody>
         </table>
       </section>
     </main>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+  window.lucide.createIcons();
+</script>
 </body>
 </html>

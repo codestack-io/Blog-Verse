@@ -121,3 +121,13 @@ def edit_category(request, pk):
         'form': form,
         'categories': get_categories(),
     })
+
+@login_required(login_url='login')
+@require_POST
+def delete_post(request, pk):
+    if not request.user.is_staff:
+        raise PermissionDenied
+    post = get_object_or_404(blog, pk=pk, author=request.user)
+    post.delete()
+    messages.success(request, 'Post deleted.')
+    return redirect('dashboard')

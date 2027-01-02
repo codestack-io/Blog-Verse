@@ -21,7 +21,7 @@
   <main class="edit-card">
     <h1>Edit category</h1>
 
-    <form method="post">
+    <form method="POST">
       {% csrf_token %}
       <label for="{{ form.category_name.id_for_label }}">Category name</label>
       {{ form.category_name }}
